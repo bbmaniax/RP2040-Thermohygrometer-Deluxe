@@ -19,6 +19,8 @@
 #include "View.h"
 
 #define RGBLED_PIN 16
+#define RGBLED_BRIGHTNESS 127
+#define SERIAL_SPEED 115200
 #define BUTTON_PIN 29
 #define I2C1_SDA_PIN 28
 #define I2C1_SCL_PIN 14
@@ -70,12 +72,12 @@ View view(model, display1, display2, display3, DISPLAY_WIDTH, DISPLAY_HEIGHT);
 
 void setup() {
   rgbled.begin();
-  rgbled.setBrightness(127);
+  rgbled.setBrightness(RGBLED_BRIGHTNESS);
   blink(160, 160, 0, 200);
   blink(160, 160, 0, 200);
   blink(160, 160, 0, 200);
 
-  Serial.begin(9600);
+  Serial.begin(SERIAL_SPEED);
   while (!Serial && millis() < 1000) {}
   Serial.println();
   Serial.println("--");
